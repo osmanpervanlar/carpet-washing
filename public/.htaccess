@@ -1,5 +1,8 @@
 # GoDaddy (Apache / cPanel) için: HTTPS yönlendirme, sıkıştırma ve önbellek
 RewriteEngine On
+# Tek adres: her şeyi https://www.yayla-haliyikama.com adresine yönlendir
+RewriteCond %{HTTP_HOST} ^yayla-haliyikama\.com$ [NC]
+RewriteRule ^ https://www.yayla-haliyikama.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
