@@ -1,154 +1,47 @@
-import React, { useState } from 'react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { services, waLink } from '../siteConfig';
 
-const Services = () => {
-  const [selectedService, setSelectedService] = useState(null);
-
-  const services = [
-    {
-      title: 'Halı Yıkama',
-      description: 'Her Türlü Halı İçin Derinlemesine Temizlik !',
-      image: '/images/rug-washing4.jpg',
-      details: `"Profesyonel halı yıkama hizmetimizle, halılarınızı derinlemesine temizleyerek ilk günkü canlılığına ve hijyenine kavuşturuyoruz. Uzman ekibimiz, son teknoloji ekipmanlar ve çevre dostu ürünlerle halılarınızı temizler. Ücretsiz servisimizle halılarınızı adresinizden alıp temizledikten sonra tekrar adresinize teslim ediyoruz."`,
-      color: 'bg-blue-100',
-      headerColor: 'bg-blue-500',
-      backgroundImage: '/images/carpet_washing_bg.jpg',
-    },
-    {
-      title: 'Koltuk Yıkama',
-      description: 'Koltuklarınızı İlk Günkü Gibi Temizliyoruz !',
-      image: '/images/armchair-washing2.jpg',
-      details: `"Profesyonel ekibimiz, koltuklarınızın dokusuna zarar vermeden, derinlemesine bir temizlik sunar. Güler yüzlü ve saygılı personelimiz, en son teknoloji ekipmanlar ve çevre dostu temizlik ürünleri kullanarak koltuklarınızı ilk günkü ferahlığına kavuşturur."`,
-      color: 'bg-green-100',
-      headerColor: 'bg-green-500',
-      backgroundImage: '/images/seat_washing_bg.jpg',
-    },
-    {
-      title: 'Perde Yıkama',
-      description: 'Perdelerinize Zarar Vermeden Temizlik Sağlıyoruz !',
-      image: '/images/curtain-washing.jpg',
-      details: `"Her perde cinsine özel yıkama teknikleriyle perdelerinizi özenle temizliyoruz. 
-      Ücretsiz servisimizle perdelerinizi evinizden alıyor, temizleyip ütüledikten sonra tekrar yerine takıyoruz. 
-      Her türlü perde temizliği ve montajında yaşanan sorunlara karşı garantili hizmet sunuyoruz."`,
-      color: 'bg-yellow-100',
-      headerColor: 'bg-yellow-500',
-      backgroundImage: '/images/curtain-washing.jpg',
-    },
-    {
-      title: 'Stor Perde Yıkama',
-      description: 'Stor Perdelerinizde Leke ve Kirden Eser Kalmasın !',
-      image: '/images/rolling_blind.jpg',
-      details: `"Stor perdeleriniz, özel ekipman ve deterjanlarla derinlemesine temizlenir. Leke ve kirlerden arındırılarak ilk günkü görünümüne kavuşturulur."`,
-      color: 'bg-indigo-100',
-      headerColor: 'bg-indigo-500',
-      backgroundImage: '/images/rolling_blind.jpg',
-    },
-    {
-      title: 'Yorgan ve Battaniye Yıkama',
-      description: 'Yorgan ve Battaniyelerinizde Kaliteli ve Garantili Hizmet !',
-      image: '/images/blanket-washing.jpg',
-      details: `"Yorgan ve battaniyeleriniz, özel deterjanlar ve yüksek sıcaklıkta yıkama teknikleri ile derinlemesine temizlenir. Alerjenlerden ve mikroplardan arındırılarak hijyenik bir şekilde teslim edilir."`,
-      color: 'bg-pink-100',
-      headerColor: 'bg-pink-500',
-      backgroundImage: '/images/blanket-washing.jpg',
-    },
-    {
-      title: 'Yatak Yıkama',
-      description: 'Hijyenik Uykunun Anahtarı: Profesyonel Yatak Yıkama Hizmeti !',
-      image: '/images/bed_washing.jpg',
-      details: `"Yataklarınız, özel anti-alerjik deterjanlar ve yüksek vakumlu yıkama teknikleri ile derinlemesine temizlenir. Toz akarları, lekeler ve kötü kokular yok edilir, hijyenik bir uyku ortamı sağlanır. Yataklarınız ilk günkü temizliğine kavuşurken, siz de sağlıklı ve huzurlu bir uyku deneyimi yaşarsınız."`,
-      color: 'bg-pink-100',
-      headerColor: 'bg-pink-500',
-      backgroundImage: '/images/bed_washing.jpg',
-    },
-  ];
-
-  const openModal = (service) => {
-    setSelectedService(service);
-  };
-
-  const closeModal = () => {
-    setSelectedService(null);
-  };
-
+export default function Services() {
   return (
-    <div id="services" className="container mx-auto py-16">
-      <h2 className="text-3xl font-bold text-center mb-8">Hizmetlerimiz</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {services.map((service, index) => (
-          <div
-            key={index}
-            className="border rounded-lg overflow-hidden shadow-md cursor-pointer"
-            onClick={() => openModal(service)}
-          >
-            <div className="transition-transform duration-300 ease-in-out hover:scale-110">
-              <img src={service.image} alt={service.title} className="w-full h-48 object-cover" />
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-              <p className="text-gray-600">{service.description}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Modal */}
-      {selectedService && (
-        <div
-          className="fixed inset-0 flex justify-center items-center bg-transparent"
-          style={{
-            backgroundImage: `url(${selectedService.backgroundImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-          }}
-        >
-          <div className={`rounded-lg p-8 w-3/4 relative`}>
-            {selectedService.title === 'Halı Yıkama' && (
-              <h3 className="text-white text-2xl font-bold mb-4">
-                Halılarınızın Derinlemesine Temizliği, Sağlığınızın Teminatı!
-              </h3>
-            )}
-            {selectedService.title === 'Koltuk Yıkama' && (
-              <h3 className="text-white text-2xl font-bold mb-4">
-                Koltuklarınız İlk Günkü Gibi Tertemiz!
-              </h3>
-            )}
-            {selectedService.title === 'Perde Yıkama' && (
-              <h3 className="text-white text-2xl font-bold mb-4">
-                Temiz Perdeler, Ferah Mekanlar!
-              </h3>
-            )}
-            {selectedService.title === 'Stor Perde Yıkama' && (
-              <h3 className="text-white text-2xl font-bold mb-4">
-                Stor Perdeleriniz İlk Günkü Gibi Tertemiz!
-              </h3>
-            )}
-            {selectedService.title === 'Yorgan ve Battaniye Yıkama' && (
-              <h3 className="text-white text-2xl font-bold mb-4">
-                Yorgan ve Battaniyelerinizde Kaliteli ve Garantili Hizmet!
-              </h3>
-            )}
-            {selectedService.title === 'Yatak Yıkama' && (
-              <h3 className="text-white text-2xl font-bold mb-4">
-                Yataklarınızda Hijyen ve Ferahlık: Profesyonel Yatak Yıkama Hizmeti!
-              </h3>
-            )}
-            <p className="text-gray-800 text-xl font-semibold italic mb-4">
-              {selectedService.details}
-            </p>
-            <div className="flex justify-center">
-              <button
-                className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
-                onClick={closeModal}
-              >
-                Kapat
-              </button>
-            </div>
-          </div>
+    <section id="hizmetler" className="section bg-slate-50" aria-labelledby="hizmetler-baslik">
+      <div className="container-x">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Hizmetlerimiz</p>
+          <h2 id="hizmetler-baslik" className="mt-2 text-3xl md:text-4xl">Ev tekstiliniz için profesyonel yıkama</h2>
+          <p className="mt-4 text-lg">Halıdan yorgana kadar her ürünü, dokusuna uygun yöntemle temizliyoruz.</p>
         </div>
-      )}
-    </div>
-  );
-};
 
-export default Services;
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <article key={s.slug} id={s.slug} className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-soft">
+              <div className="overflow-hidden">
+                <img
+                  src={s.image}
+                  alt={s.alt}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-xl">{s.title}</h3>
+                <p className="mt-1 font-semibold text-sky-500">{s.tagline}</p>
+                <p className="mt-3 flex-1">{s.text}</p>
+                <a
+                  href={waLink(`Merhaba, ${s.title.toLowerCase()} hizmeti için fiyat bilgisi alabilir miyim?`)}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-5 inline-flex items-center gap-2 font-bold text-brand-600 hover:text-brand-800"
+                >
+                  <FaWhatsapp aria-hidden="true" /> Fiyat sor
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
