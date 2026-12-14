@@ -1,16 +1,34 @@
-<<<<<<< HEAD
-# React + Vite
+# Yayla Halı Yıkama Fabrikası – Web Sitesi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite + Tailwind ile hazırlanmış tek sayfalık site. `npm run build` sayfayı önceden HTML olarak üretir;
+böylece Google ve yapay zekâ botları içeriği JavaScript çalıştırmadan okuyabilir.
 
-Currently, two official plugins are available:
+## Bilgileri güncelleme
+Telefon, adres, çalışma saatleri, hizmet bölgeleri, hizmet metinleri ve SSS tek dosyada:
+**`src/siteConfig.js`**. `TODO` yazan alanları kontrol edin, sonra yeniden derleyin.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Komutlar
+```bash
+npm install
+npm run dev      # geliştirme sunucusu
+npm run build    # yayına hazır dosyalar -> dist/
+npm run preview  # dist/ klasörünü yerelde önizle
+```
 
-## Expanding the ESLint configuration
+Görselleri değiştirmek için orijinalleri `kaynak-gorseller/` klasörüne koyup
+`python3 scripts/optimize-images.py` çalıştırın (Pillow gerekir). WebP çıktılar `public/img/` içine yazılır.
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# carpet-washing
->>>>>>> 2d3e2dbd91778de2dcf80566c347dfc0f4f84425
+## Derlemede otomatik üretilenler
+- `index.html` (içerik, meta etiketleri, LocalBusiness + FAQ + WebSite schema)
+- `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest`
+
+## GoDaddy'ye yükleme (Web Barındırma / cPanel)
+1. GoDaddy'de **Ürünlerim → Web Barındırma → Yönet → cPanel Yöneticisi → Dosya Yöneticisi**.
+2. `public_html` klasörünü açın. Eski dosyaların yedeğini alın (hepsini seçip **Sıkıştır**).
+3. `yayla-site-yayin.zip` dosyasını `public_html` içine **Yükle**, sonra **Ayıkla** (Extract).
+   `.htaccess` gizli dosyadır; görmek için Ayarlar → "Gizli dosyaları göster".
+4. Siteyi açıp kontrol edin.
+
+## Yayından sonra
+- Google Search Console'a siteyi ekleyin ve `https://ALANADI/sitemap.xml` gönderin.
+- Google İşletme Profili'ndeki web sitesi adresinin bu siteyle aynı olduğundan emin olun.

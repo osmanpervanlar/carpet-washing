@@ -1,20 +1,29 @@
-import React from 'react';
-import Hero from './components/Hero';
-import AboutUs from './components/AboutUs';
-import Services from './components/Services';
-import Footer from './components/Footer';
 import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Services from './components/Services';
+import Process from './components/Process';
+import About from './components/About';
+import ServiceArea from './components/ServiceArea';
+import Faq from './components/Faq';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import MobileCallBar from './components/MobileCallBar';
 
-const App = () => {
+export default function App() {
   return (
-    <div>
+    <>
       <Navbar />
-      <Hero />
-      <Services />
-      <AboutUs />
+      <main>
+        <Hero />
+        <Services />
+        <Process />
+        <About />
+        <ServiceArea />
+        <Faq />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+      <MobileCallBar />
+    </>
   );
-};
-
-export default App;
+}
